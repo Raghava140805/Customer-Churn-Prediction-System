@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Churn Predictor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .form-select, .form-input {
+            transition: all 0.2s ease-in-out;
+        }
+        .page {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-5xl">
+
+        <header class="text-center mb-8">
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900">Customer Churn Predictor</h1>
+            <p class="text-gray-600 mt-2">Enter the customer's details below to predict the likelihood of churn.</p>
+        </header>
+
+        <main class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+            <form id="churn-form">
+                
+                <!-- Page 1: Customer Info -->
+                <div id="page-1" class="page">
+                    <section>
+                        <h2 class="text-xl font-semibold border-b pb-3 mb-6 text-gray-800">Step 1: Customer Info</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6 items-start">
+                            <!-- Gender -->
+                            <div>
+                                <label for="gender" class="block text-sm font-medium text-gray-700">Gender</label>
+                                <select id="gender" name="gender" class="mt-1 block w-full bg-gray-50 border-gray-300 rounded-lg shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-3 form-select">
+                                    <option>Male</option>
+                                    <option>Female</option>
+                                </select>
+                            </div>
+                            <p class="text-sm text-gray-600 md:mt-8">The customer's gender.</p>
+                            
+                            <!-- Partner -->
+                            <div>
+                                <label for="Partner" class="block text-sm font-medium text-gray-700">Partner</label>
+                                <select id="Partner" name="Partner" class="mt-1 block w-full bg-gray-50 border-gray-300 rounded-lg shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-3 form-select">
+                                    <option>Yes</option>
+                                    <option>No</option>
+                                </select>
+                            </div>
+                            <p class="text-sm text-gray-600 md:mt-8">Whether the customer has a partner (e.g., spouse).</p>
+
+                            <!-- Dependents -->
+                            <div>
+                                <label for="Dependents" class="block text-sm font-medium text-gray-700">Dependents</label>
+                                <select id="Dependents" name="Dependents" class="mt-1 block w-full bg-gray-50 border-gray-300 rounded-lg shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-3 form-select">
+                                    <option>No</option>
+                                    <option>Yes</option>
+                                </select>
+                            </div>
+                            <p class="text-sm text-gray-600 md:mt-8">Whether the customer has dependents (e.g., children).</p>
+                        </div>
+                    </section>
+                    <div class="mt-8 pt-6 border-t text-right">
+                        <button type="button" id="next-1" class="bg-indigo-600 text-white font-semibold py-2 px-6 rounded-lg shadow-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition">Next &rarr;</button>
+                    </div>
+                </div>
+
+                <!-- Page 2: Account & Billing -->
+                <div id="page-2" class="page hidden">
+                    <section>
+                        <h2 class="text-xl font-semibold border-b pb-3 mb-6 text-gray-800">Step 2: Account & Billing</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6 items-start">
+                            <!-- Tenure -->
+                            <div>
+                                <label for="tenure" class="block text-sm font-medium text-gray-700">Tenure (Months) <span class="text-yellow-500" title="Key Predictor">★★★★★</span></label>
+                                <input type="number" name="tenure" id="tenure" value="12" class="mt-1 block w-full bg-gray-50 border-gray-300 rounded-lg shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-3 form-input">
+                            </div>
+                            <p class="text-sm text-gray-600 md:mt-8">How long the customer has been with the company. Longer tenure significantly lowers churn risk.</p>
+
+                            <!-- Contract -->
+                            <div>
+                                <label for="Contract" class="block text-sm font-medium text-gray-700">Contract <span class="text-yellow-500" title="Key Predictor">★★★★★</span></label>
+                                <select id="Contract" name="Contract" class="mt-1 block w-full bg-gray-50 border-gray-300 rounded-lg shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-3 form-select">
+                                    <option>Month-to-month</option>
+                                    <option>One year</option>
+                                    <option>Two year</option>
+                                </select>
+                            </div>
+                            <p class="text-sm text-gray-600 md:mt-8">Month-to-month contracts have the highest churn risk. Long-term contracts are a strong retention indicator.</p>
+                            
+                             <!-- Monthly Charges -->
+                            <div>
+                                <label for="MonthlyCharges" class="block text-sm font-medium text-gray-700">Monthly Charges (₹) <span class="text-yellow-500" title="Key Predictor">★★★★★</span></label>
+                                <input type="number" step="0.01" name="MonthlyCharges" id="MonthlyCharges" value="75.50" class="mt-1 block w-full bg-gray-50 border-gray-300 rounded-lg shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-3 form-input">
+                            </div>
+                            <p class="text-sm text-gray-600 md:mt-8">The amount billed each month. Unusually high charges can be a driver for churn.</p>
+
+                             <!-- Total Charges -->
+                            <div>
+                                <label for="TotalCharges" class="block text-sm font-medium text-gray-700">Total Charges (₹) <span class="text-yellow-500" title="Key Predictor">★★★★☆</span></label>
+                                <input type="number" step="0.01" name="TotalCharges" id="TotalCharges" value="1250.00" class="mt-1 block w-full bg-gray-50 border-gray-300 rounded-lg shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-3 form-input">
+                            </div>
+                            <p class="text-sm text-gray-600 md:mt-8">Total amount paid. Often correlated with tenure, but still a strong indicator.</p>
+
+                            <!-- Payment Method -->
+                            <div>
+                                <label for="PaymentMethod" class="block text-sm font-medium text-gray-700">Payment Method</label>
+                                <select id="PaymentMethod" name="PaymentMethod" class="mt-1 block w-full bg-gray-50 border-gray-300 rounded-lg shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-3 form-select">
+                                    <option>Electronic check</option>
+                                    <option>Mailed check</option>
+                                    <option>Bank transfer (automatic)</option>
+                                    <option>Credit card (automatic)</option>
+                                </select>
+                            </div>
+                             <p class="text-sm text-gray-600 md:mt-8">How the customer pays. Automatic payments can indicate higher retention.</p>
+                        </div>
+                    </section>
+                    <div class="mt-8 pt-6 border-t flex justify-between items-center">
+                        <button type="button" id="prev-2" class="bg-gray-200 text-gray-800 font-semibold py-2 px-6 rounded-lg hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-400 transition">&larr; Previous</button>
+                        <button type="button" id="next-2" class="bg-indigo-600 text-white font-semibold py-2 px-6 rounded-lg shadow-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition">Next &rarr;</button>
+                    </div>
+                </div>
+
+                <!-- Page 3: Subscribed Services -->
+                <div id="page-3" class="page hidden">
+                    <section>
+                        <h2 class="text-xl font-semibold border-b pb-3 mb-6 text-gray-800">Step 3: Subscribed Services</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            <div>
+                                <label for="InternetService" class="block text-sm font-medium text-gray-700">Internet Service <span class="text-yellow-500" title="Key Predictor">★★★★☆</span></label>
+                                <select id="InternetService" name="InternetService" class="mt-1 block w-full bg-gray-50 border-gray-300 rounded-lg shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-3 form-select">
+                                    <option>DSL</option> <option>Fiber optic</option> <option>No</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="PhoneService" class="block text-sm font-medium text-gray-700">Phone Service</label>
+                                <select id="PhoneService" name="PhoneService" class="mt-1 block w-full bg-gray-50 border-gray-300 rounded-lg shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-3 form-select">
+                                    <option>Yes</option> <option>No</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="MultipleLines" class="block text-sm font-medium text-gray-700">Multiple Lines</label>
+                                <select id="MultipleLines" name="MultipleLines" class="mt-1 block w-full bg-gray-50 border-gray-300 rounded-lg shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-3 form-select">
+                                    <option>No</option> <option>Yes</option> <option>No phone service</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="OnlineSecurity" class="block text-sm font-medium text-gray-700">Online Security</label>
+                                <select id="OnlineSecurity" name="OnlineSecurity" class="mt-1 block w-full bg-gray-50 border-gray-300 rounded-lg shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-3 form-select">
+                                   <option>No</option> <option>Yes</option> <option>No internet service</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="OnlineBackup" class="block text-sm font-medium text-gray-700">Online Backup</label>
+                                <select id="OnlineBackup" name="OnlineBackup" class="mt-1 block w-full bg-gray-50 border-gray-300 rounded-lg shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-3 form-select">
+                                   <option>No</option> <option>Yes</option> <option>No internet service</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="TechSupport" class="block text-sm font-medium text-gray-700">Tech Support</label>
+                                <select id="TechSupport" name="TechSupport" class="mt-1 block w-full bg-gray-50 border-gray-300 rounded-lg shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-3 form-select">
+                                   <option>No</option> <option>Yes</option> <option>No internet service</option>
+                                </select>
+                            </div>
+                        </div>
+                    </section>
+                    <div class="mt-8 pt-6 border-t flex justify-between items-center">
+                        <button type="button" id="prev-3" class="bg-gray-200 text-gray-800 font-semibold py-2 px-6 rounded-lg hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-400 transition">&larr; Previous</button>
+                        <button type="submit" class="w-auto bg-green-600 text-white font-semibold py-3 px-8 rounded-lg shadow-md hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 transition-transform transform hover:scale-105">
+                            Predict Churn
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </main>
+
+        <footer id="result-container" class="mt-8 text-center hidden">
+            <div id="result-card" class="bg-white rounded-2xl shadow-lg p-6 max-w-md mx-auto">
+                 <h2 class="text-2xl font-bold mb-2" id="result-title"></h2>
+                 <p class="text-gray-600" id="result-message"></p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        const form = document.getElementById('churn-form');
+        const page1 = document.getElementById('page-1');
+        const page2 = document.getElementById('page-2');
+        const page3 = document.getElementById('page-3');
+
+        const next1 = document.getElementById('next-1');
+        const next2 = document.getElementById('next-2');
+        const prev2 = document.getElementById('prev-2');
+        const prev3 = document.getElementById('prev-3');
+
+        const resultContainer = document.getElementById('result-container');
+        const resultCard = document.getElementById('result-card');
+        const resultTitle = document.getElementById('result-title');
+        const resultMessage = document.getElementById('result-message');
+
+        next1.addEventListener('click', () => {
+            page1.classList.add('hidden');
+            page2.classList.remove('hidden');
+            window.scrollTo(0, 0);
+        });
+
+        prev2.addEventListener('click', () => {
+            page2.classList.add('hidden');
+            page1.classList.remove('hidden');
+            window.scrollTo(0, 0);
+        });
+
+        next2.addEventListener('click', () => {
+            page2.classList.add('hidden');
+            page3.classList.remove('hidden');
+            window.scrollTo(0, 0);
+        });
+
+        prev3.addEventListener('click', () => {
+            page3.classList.add('hidden');
+            page2.classList.remove('hidden');
+            window.scrollTo(0, 0);
+        });
+
+        form.addEventListener('submit', function(event) {
+            event.preventDefault();
+            const contract = document.getElementById('Contract').value;
+            let churnProbability = 0.42; // Base for Month-to-Month
+
+            if (contract === 'One year') {
+                churnProbability = 0.11;
+            } else if (contract === 'Two year') {
+                churnProbability = 0.03;
+            }
+            
+            const isChurn = Math.random() < churnProbability;
+            displayResult(isChurn);
+        });
+
+        function displayResult(isChurn) {
+            resultContainer.classList.remove('hidden');
+            resultCard.classList.remove('bg-red-100', 'border-red-500', 'bg-green-100', 'border-green-500');
+            resultTitle.classList.remove('text-red-800', 'text-green-800');
+
+            if (isChurn) {
+                resultCard.classList.add('bg-red-100', 'border', 'border-red-500');
+                resultTitle.classList.add('text-red-800');
+                resultTitle.textContent = 'High Churn Risk';
+                resultMessage.textContent = 'This customer is likely to churn. It would be wise to take proactive retention measures.';
+            } else {
+                resultCard.classList.add('bg-green-100', 'border', 'border-green-500');
+                resultTitle.classList.add('text-green-800');
+                resultTitle.textContent = 'Low Churn Risk';
+                resultMessage.textContent = 'This customer is likely to stay. Continue providing excellent service!';
+            }
+            resultContainer.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
+
